@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --bg-deep: #05060B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-deep);
+    color: #F8FAFC;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-deep);
+    color: #F8FAFC;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Living Gemini / Antigravity Flowing Nebula Text */
+.gemini-gradient-text {
+  background: linear-gradient(
+    125deg,
+    #60A5FA 0%,
+    #818CF8 20%,
+    #C084FC 38%,
+    #F472B6 56%,
+    #FBBF24 76%,
+    #34D399 90%,
+    #60A5FA 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gemini-nebula 8s ease-in-out infinite;
+}
+
+@keyframes gemini-nebula {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Dynamic Nebula Border Button for Descargar CV */
+.gemini-btn-shimmer {
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    rgba(96, 165, 250, 0.20),
+    rgba(167, 139, 250, 0.24),
+    rgba(244, 114, 182, 0.20),
+    rgba(251, 191, 36, 0.18)
+  );
+  background-size: 260% 260%;
+  animation: gemini-nebula 6s ease-in-out infinite;
+}
+
+.antigravity-card {
+  position: relative;
+  background: rgba(13, 15, 24, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.antigravity-card:hover {
+  border-color: rgba(167, 139, 250, 0.36);
+  box-shadow: 0 20px 50px -24px rgba(139, 92, 246, 0.35);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,21 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment & logs
+.env
+.env.*
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local private reference & raw assets (never push to public GitHub)
+portfolio_master_content/
