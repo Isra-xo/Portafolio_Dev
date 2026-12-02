@@ -533,7 +533,7 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
     <section
       id="proyectos"
       ref={sectionRef}
-      className="relative py-16 sm:py-24 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      className="relative pt-10 pb-16 sm:pt-14 sm:pb-20 px-6 sm:px-10 lg:px-16 overflow-hidden"
     >
       <div className="mx-auto max-w-[1440px] space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -820,11 +820,8 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
                   src={zoomedSlide.image}
                   alt={zoomedSlide.title}
                   onClick={(e) => e.stopPropagation()}
-                  className="max-h-[78vh] max-w-[88vw] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl object-contain cursor-default"
+                  className="max-h-[82vh] max-w-[88vw] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl object-contain cursor-default"
                 />
-                <span className="text-[11px] font-mono-code text-white/65 pointer-events-none select-none">
-                  Toca fuera · Esc · Atrás para cerrar
-                </span>
               </motion.div>
             )}
           </AnimatePresence>,

@@ -121,7 +121,7 @@ export function AboutAndOfferSection() {
       <section
         id="sobre-mi"
         ref={aboutRef}
-        className="relative py-16 sm:py-24 px-6 sm:px-10 lg:px-16 overflow-hidden"
+        className="relative py-12 sm:py-16 px-6 sm:px-10 lg:px-16 overflow-hidden"
       >
         <div className="relative mx-auto max-w-[1440px]">
           {/* Left Side Code Snippets (Asymmetric: Higher Left) */}
@@ -184,9 +184,9 @@ export function AboutAndOfferSection() {
       {/* PART 2: BALANCED 12-ITEM MINIMALIST STACK GRID (6x2 on desktop, smooth side-enter on mobile 2-col!) */}
       <section
         id="especialidades"
-        className="relative py-16 sm:py-22 px-6 sm:px-10 lg:px-16 overflow-x-hidden"
+        className="relative py-10 sm:py-14 px-6 sm:px-10 lg:px-16 overflow-x-hidden"
       >
-        <div className="mx-auto max-w-[1440px] space-y-10">
+        <div className="mx-auto max-w-[1440px] space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-violet-300/80 font-mono-code mb-2">
@@ -280,18 +280,6 @@ export function AboutAndOfferSection() {
                 </motion.div>
               )
             })}
-          </div>
-
-          <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300 pt-1">
-            <span
-              className="h-2 w-2 rounded-full shrink-0"
-              style={{
-                backgroundColor: activeTech.color,
-                boxShadow: `0 0 10px ${activeTech.color}`,
-              }}
-            />
-            <span className="font-semibold text-white">{activeTech.name}</span>
-            <span className="text-slate-400">— {activeTech.note}</span>
           </div>
         </div>
       </section>
