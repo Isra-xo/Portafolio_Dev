@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Workflow } from 'lucide-react'
+import { SectionDivider } from './SectionDivider'
 
 // Authentic Core Stack (12 clean technologies -> balanced 6x2 grid!)
 const TECH_ITEMS = [
@@ -121,7 +122,7 @@ export function AboutAndOfferSection() {
       <section
         id="sobre-mi"
         ref={aboutRef}
-        className="relative py-12 sm:py-16 px-6 sm:px-10 lg:px-16 overflow-hidden"
+        className="relative pt-16 pb-20 sm:pt-20 sm:pb-24 px-6 sm:px-10 lg:px-16 overflow-hidden"
       >
         <div className="relative mx-auto max-w-[1440px]">
           {/* Left Side Code Snippets (Asymmetric: Higher Left) */}
@@ -181,10 +182,12 @@ export function AboutAndOfferSection() {
         </div>
       </section>
 
+      <SectionDivider />
+
       {/* PART 2: BALANCED 12-ITEM MINIMALIST STACK GRID (6x2 on desktop, smooth side-enter on mobile 2-col!) */}
       <section
         id="especialidades"
-        className="relative py-10 sm:py-14 px-6 sm:px-10 lg:px-16 overflow-x-hidden"
+        className="relative pt-14 pb-12 sm:pt-16 sm:pb-14 px-6 sm:px-10 lg:px-16 overflow-x-hidden"
       >
         <div className="mx-auto max-w-[1440px] space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
