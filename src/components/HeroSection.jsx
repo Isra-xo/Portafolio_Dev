@@ -96,35 +96,61 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* CENTER: Portrait Photo with Antigravity / Gemini Aura */}
+        {/* CENTER: Floating Cutout Portrait over Pure Animated Antigravity / Gemini Glow */}
         <motion.div
           style={{ y: portraitY, scale: portraitScale }}
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -6, scale: 1.02 }}
           className="lg:col-span-4 relative flex items-center justify-center z-10"
         >
-          <div
+          {/* Soft Multi-Color Gemini Nebula Aura (No sharp ring cutting the torso!) */}
+          <motion.div
             aria-hidden="true"
-            className="absolute h-80 w-80 sm:h-96 sm:w-96 rounded-full blur-[80px] opacity-65 animate-pulse"
+            animate={{ rotate: 360, scale: [1, 1.07, 1] }}
+            transition={{
+              rotate: { duration: 20, repeat: Infinity, ease: 'linear' },
+              scale: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[430px] sm:w-[430px] rounded-full blur-[72px] opacity-55"
             style={{
               background:
-                'radial-gradient(circle at 35% 35%, rgba(96, 165, 250, 0.55), rgba(139, 92, 246, 0.55) 48%, rgba(236, 72, 153, 0.35) 80%, transparent 100%)',
-              animationDuration: '5s',
+                'conic-gradient(from 0deg, rgba(66, 133, 244, 0.72), rgba(139, 92, 246, 0.72), rgba(236, 72, 153, 0.56), rgba(34, 211, 238, 0.50), rgba(66, 133, 244, 0.72))',
             }}
           />
 
-          <div className="group relative h-[350px] w-[280px] sm:h-[430px] sm:w-[340px] rounded-[2.6rem] overflow-hidden border border-white/12 bg-gradient-to-b from-white/[0.06] to-transparent backdrop-blur-sm flex flex-col items-center justify-end shadow-2xl">
+          {/* Secondary Breathing Violet Core Behind Shoulders */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [0.95, 1.08, 0.95], opacity: [0.32, 0.5, 0.32] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute h-[240px] w-[240px] sm:h-[300px] sm:w-[300px] rounded-full blur-[55px]"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(96,165,250,0.48) 0%, rgba(168,85,247,0.38) 55%, transparent 100%)',
+            }}
+          />
+
+          {/* Frameless Floating Portrait (Pure silhouette dissolving smoothly into #05060B) */}
+          <motion.div
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+            className="group relative h-[380px] w-[304px] sm:h-[465px] sm:w-[372px] flex items-end justify-center"
+          >
             {!photoError ? (
               <img
                 src="/images/israel-foto.png"
                 alt="Israel Ibarra Martínez"
                 onError={() => setPhotoError(true)}
-                className="h-full w-full object-cover object-top"
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 0%, black 70%, transparent 98%)',
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, black 0%, black 70%, transparent 98%)',
+                }}
+                className="relative z-10 h-full w-full object-contain object-bottom select-none"
               />
             ) : (
-              <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center select-none">
+              <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center select-none rounded-[2.6rem] border border-white/12 bg-white/[0.03]">
                 <div className="h-28 w-28 rounded-full bg-gradient-to-tr from-blue-500/20 via-violet-500/25 to-pink-500/20 border border-white/15 flex items-center justify-center mb-4">
                   <User className="h-12 w-12 text-violet-200/80 stroke-[1.4]" />
                 </div>
@@ -136,12 +162,7 @@ export function HeroSection() {
                 </span>
               </div>
             )}
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#05060B] via-[#05060B]/60 to-transparent"
-            />
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* RIGHT: Dynamic Gemini-Gradient Role */}

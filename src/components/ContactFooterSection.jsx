@@ -109,7 +109,10 @@ export function ContactFooterSection() {
                 &lt;/&gt;
               </span>
               <span className="font-medium text-slate-200">
-                © 2026 <strong className="text-white font-semibold">{PROFILE.name}</strong>
+                © 2026{' '}
+                <strong className="text-white font-semibold">
+                  {PROFILE.displayFirst} {PROFILE.displaySecond}
+                </strong>
                 <span className="text-slate-400"> · {PROFILE.location}</span>
               </span>
             </div>

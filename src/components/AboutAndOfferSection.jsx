@@ -181,10 +181,10 @@ export function AboutAndOfferSection() {
         </div>
       </section>
 
-      {/* PART 2: BALANCED 12-ITEM MINIMALIST STACK GRID (6x2 on desktop) */}
+      {/* PART 2: BALANCED 12-ITEM MINIMALIST STACK GRID (6x2 on desktop, smooth side-enter on mobile 2-col!) */}
       <section
         id="especialidades"
-        className="relative py-16 sm:py-22 px-6 sm:px-10 lg:px-16"
+        className="relative py-16 sm:py-22 px-6 sm:px-10 lg:px-16 overflow-x-hidden"
       >
         <div className="mx-auto max-w-[1440px] space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -219,49 +219,65 @@ export function AboutAndOfferSection() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5">
-            {TECH_ITEMS.map((tech) => {
+            {TECH_ITEMS.map((tech, idx) => {
               const isHighlighted = filter === 'all' || tech.category === filter
               const isSelected = activeTech.name === tech.name
               const CustomIcon = tech.customIcon
+              const fromLeft = idx % 2 === 0
 
               return (
-                <motion.button
+                <motion.div
                   key={tech.name}
-                  type="button"
-                  onMouseEnter={() => setActiveTech(tech)}
-                  onClick={() => setActiveTech(tech)}
-                  animate={{
-                    opacity: isHighlighted ? 1 : 0.2,
-                    scale: isHighlighted ? 1 : 0.94,
-                  }}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className="group relative rounded-2xl py-5 px-3 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-all"
-                  style={{
-                    backgroundColor: isSelected ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.015)',
-                    border: `1px solid ${isSelected ? `${tech.color}88` : 'rgba(255,255,255,0.06)'}`,
-                    boxShadow: isSelected ? `0 8px 28px -12px ${tech.color}80` : 'none',
+                  initial={{ opacity: 0, x: fromLeft ? -32 : 32 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: (idx % 2) * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  {tech.icon ? (
-                    <img
-                      src={tech.icon}
-                      alt={tech.name}
-                      loading="lazy"
-                      className={`h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-110 ${
-                        tech.invert ? 'invert brightness-200' : ''
-                      }`}
-                    />
-                  ) : (
-                    <CustomIcon
-                      className="h-8 w-8 transition-transform duration-300 group-hover:scale-110"
-                      style={{ color: tech.color }}
-                    />
-                  )}
-                  <span className="text-xs font-medium text-slate-300 group-hover:text-white tracking-tight">
-                    {tech.name}
-                  </span>
-                </motion.button>
+                  <motion.button
+                    type="button"
+                    onMouseEnter={() => setActiveTech(tech)}
+                    onClick={() => setActiveTech(tech)}
+                    animate={{
+                      opacity: isHighlighted ? 1 : 0.2,
+                      scale: isHighlighted ? 1 : 0.94,
+                    }}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-full h-full group relative rounded-2xl py-5 px-3 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-all"
+                    style={{
+                      backgroundColor: isSelected
+                        ? 'rgba(255,255,255,0.05)'
+                        : 'rgba(255,255,255,0.015)',
+                      border: `1px solid ${
+                        isSelected ? `${tech.color}88` : 'rgba(255,255,255,0.06)'
+                      }`,
+                      boxShadow: isSelected ? `0 8px 28px -12px ${tech.color}80` : 'none',
+                    }}
+                  >
+                    {tech.icon ? (
+                      <img
+                        src={tech.icon}
+                        alt={tech.name}
+                        loading="lazy"
+                        className={`h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-110 ${
+                          tech.invert ? 'invert brightness-200' : ''
+                        }`}
+                      />
+                    ) : (
+                      <CustomIcon
+                        className="h-8 w-8 transition-transform duration-300 group-hover:scale-110"
+                        style={{ color: tech.color }}
+                      />
+                    )}
+                    <span className="text-xs font-medium text-slate-300 group-hover:text-white tracking-tight">
+                      {tech.name}
+                    </span>
+                  </motion.button>
+                </motion.div>
               )
             })}
           </div>

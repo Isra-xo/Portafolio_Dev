@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import {
   ChevronLeft,
@@ -216,10 +217,10 @@ function DualDeviceStage({
   const mobileSlide =
     mobileSlides[deviceMode === 'mobile' ? slideIndex % Math.max(mobileSlides.length, 1) : 0]
 
-  // FLOATING macOS WINDOW MODE (GeoAPI — standardized compact laptop-friendly height!)
+  // FLOATING macOS WINDOW MODE (GeoAPI — standardized compact height!)
   if (project.galleryType === 'gis-layers') {
     return (
-      <div className="w-full h-[310px] sm:h-[385px] flex items-center justify-center">
+      <div className="w-full h-[290px] sm:h-[385px] flex items-center justify-center">
         <motion.div
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
@@ -256,7 +257,7 @@ function DualDeviceStage({
     const isDesktopActive = deviceMode === 'desktop'
 
     return (
-      <div className="relative w-full h-[310px] sm:h-[385px] flex items-center justify-center select-none">
+      <div className="relative w-full h-[290px] sm:h-[385px] flex items-center justify-center select-none">
         {/* REALISTIC LAPTOP FRAME */}
         <motion.div
           animate={{
@@ -354,7 +355,7 @@ function DualDeviceStage({
   if (hasMobile && !hasDesktop) {
     return (
       <div
-        className="w-full h-[310px] sm:h-[385px] rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row items-center justify-center gap-6 overflow-hidden"
+        className="w-full h-[290px] sm:h-[385px] rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row items-center justify-center gap-6 overflow-hidden"
         style={{
           backgroundColor: project.theme.surface,
           borderColor: project.theme.border,
@@ -396,7 +397,7 @@ function DualDeviceStage({
 
   // DESKTOP-ONLY STAGE (eXplora — standardized compact height!)
   return (
-    <div className="w-full h-[310px] sm:h-[385px] flex items-center justify-center">
+    <div className="w-full h-[290px] sm:h-[385px] flex items-center justify-center">
       <LaptopHardwareFrame isActive={true} className="w-full max-w-[650px]">
         <AnimatePresence mode="wait">
           <motion.div
@@ -432,6 +433,43 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
   const [slideIndex, setSlideIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [zoomedSlide, setZoomedSlide] = useState(null)
+  const lightboxHistoryRef = useRef(false)
+
+  const closeLightbox = () => {
+    setZoomedSlide(null)
+    if (lightboxHistoryRef.current) {
+      lightboxHistoryRef.current = false
+      window.history.back()
+    }
+  }
+
+  // Close lightbox with Escape key or mobile/browser Back button
+  useEffect(() => {
+    if (!zoomedSlide) return
+
+    if (!lightboxHistoryRef.current) {
+      window.history.pushState({ lightbox: true }, '')
+      lightboxHistoryRef.current = true
+    }
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox()
+      }
+    }
+
+    const handlePopState = () => {
+      lightboxHistoryRef.current = false
+      setZoomedSlide(null)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('popstate', handlePopState)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [zoomedSlide])
 
   const project = PROJECTS[activeIndex]
   const nextIdx = (activeIndex + 1) % PROJECTS.length
@@ -516,17 +554,17 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
           </motion.span>
         </div>
 
-        {/* FULL-COLOR CINEMATIC PANEL (Compact laptop-friendly height, consistent across all 5 projects!) */}
+        {/* FULL-COLOR CINEMATIC PANEL (Uniform height & centered symmetrical mobile bar across all 5 projects!) */}
         <div
           style={{
             background: project.theme.panelBg,
             border: `1px solid ${project.theme.border}`,
           }}
-          className="relative rounded-[2.2rem] p-5 sm:p-7 lg:p-8 lg:min-h-[560px] flex flex-col justify-between overflow-hidden shadow-2xl transition-all duration-700"
+          className="relative rounded-[2.2rem] p-5 sm:p-7 lg:p-8 min-h-[870px] sm:min-h-[840px] lg:min-h-[560px] flex flex-col justify-between overflow-hidden shadow-2xl transition-all duration-700"
         >
-          {/* Top Bar: Selector Pills + Compact Media Controls (< || >) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div className="flex flex-wrap items-center gap-2">
+          {/* Top Bar: Symmetrical Centered Selector Pills & Media Controls on Mobile */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 mb-5 sm:mb-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               {PROJECTS.map((p, idx) => {
                 const active = idx === activeIndex
                 return (
@@ -534,7 +572,7 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
                     key={p.id}
                     type="button"
                     onClick={() => goToProject(idx, idx > activeIndex ? 1 : -1)}
-                    className="rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-all"
+                    className="rounded-full px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium cursor-pointer transition-all"
                     style={{
                       backgroundColor: active ? '#FFFFFF' : 'rgba(0,0,0,0.22)',
                       color: active ? '#090B13' : 'rgba(255,255,255,0.82)',
@@ -547,7 +585,7 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
               })}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center gap-2.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => goToProject((activeIndex - 1 + PROJECTS.length) % PROJECTS.length, -1)}
@@ -591,8 +629,8 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
             >
-              {/* LEFT 4 COLS */}
-              <div className="lg:col-span-4 space-y-5">
+              {/* LEFT 4 COLS (Fixed mobile min-height so shorter descriptions never shrink the panel!) */}
+              <div className="lg:col-span-4 space-y-4 sm:space-y-5 min-h-[390px] sm:min-h-[325px] lg:min-h-0 flex flex-col justify-center">
                 <div className="flex items-center gap-2.5 text-xs font-mono-code text-white/80">
                   <span className="rounded-full px-3 py-1 bg-black/25 border border-white/15">
                     {project.areaLabel}
@@ -752,33 +790,46 @@ export function ProjectsShowcaseSection({ onHoverAura }) {
         </div>
       </div>
 
-      {/* Pure Image Lightbox */}
-      <AnimatePresence>
-        {zoomedSlide && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setZoomedSlide(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/88 backdrop-blur-md"
-          >
-            <button
-              type="button"
-              onClick={() => setZoomedSlide(null)}
-              className="absolute top-6 right-6 rounded-full p-2.5 bg-white/10 text-white hover:bg-white/20 cursor-pointer"
-              aria-label="Cerrar imagen"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={zoomedSlide.image}
-              alt={zoomedSlide.title}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[86vh] max-w-full rounded-2xl border border-white/15 shadow-2xl object-contain"
-            />
-          </motion.div>
+      {/* Pure Image Lightbox rendered via Portal above Navbar (Click outside, Esc, X, or Back to close) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {zoomedSlide && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={closeLightbox}
+                role="dialog"
+                aria-modal="true"
+                aria-label={zoomedSlide.title}
+                className="fixed inset-0 z-[999] flex flex-col items-center justify-center gap-3 p-6 sm:p-12 bg-black/90 backdrop-blur-md cursor-zoom-out"
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    closeLightbox()
+                  }}
+                  className="fixed top-5 right-5 z-[1000] rounded-full p-3 bg-white/15 text-white border border-white/35 hover:bg-white hover:text-[#05060B] cursor-pointer transition-all shadow-2xl"
+                  aria-label="Cerrar imagen"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+                <img
+                  src={zoomedSlide.image}
+                  alt={zoomedSlide.title}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-[78vh] max-w-[88vw] w-auto h-auto rounded-2xl border border-white/15 shadow-2xl object-contain cursor-default"
+                />
+                <span className="text-[11px] font-mono-code text-white/65 pointer-events-none select-none">
+                  Toca fuera · Esc · Atrás para cerrar
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   )
 }

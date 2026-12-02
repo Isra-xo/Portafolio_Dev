@@ -64,7 +64,9 @@ export function Navbar() {
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.06] border border-white/15 text-violet-300">
             <Code2 className="h-4 w-4" />
           </span>
-          <span>{PROFILE.name}</span>
+          <span>
+            {PROFILE.displayFirst} {PROFILE.displaySecond}
+          </span>
         </a>
 
         <nav aria-label="Principal" className="hidden md:flex items-center gap-8 lg:gap-10">
